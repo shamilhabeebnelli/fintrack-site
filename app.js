@@ -281,7 +281,7 @@ function drawLoans(main){
   form+=field('Tenure (months)','<input class="shb-in" type="number" id="shbLnN" min="1" max="600" step="1" placeholder="36" inputmode="numeric">');
   form+=field('First EMI month','<input class="shb-in" type="month" id="shbLnStart" value="'+monthStr(todayStr())+'">');
   form+='</div><div class="shb-note-err" id="shbLnErr"></div>';
-  form+='<div class="shb-card" id="shbLnPreview" style="margin-top:12px;padding:12px;background:#141518"><span class="shb-mut2">EMI preview appears as you type.</span></div>';
+  form+='<div class="shb-card" id="shbLnPreview" style="margin-top:12px;padding:12px;background:#f7f8fc"><span class="shb-mut2">EMI preview appears as you type.</span></div>';
   form+='<div class="shb-row" style="margin-top:12px"><button class="shb-btn shb-btn-pri" type="submit">Save loan</button></div></form>';
   h+=card('',form);
 
@@ -292,7 +292,7 @@ function drawLoans(main){
     state.loans.forEach(function(l){
       var p=loanProgress(l);
       var pct=p.months?Math.round(p.paid/p.months*100):0;
-      right+='<div class="shb-card" style="margin-top:12px;padding:16px;background:#18191c">';
+      right+='<div class="shb-card" style="margin-top:12px;padding:16px;background:#f7f8fc">';
       right+='<div class="shb-loan-head"><div><b style="font-size:16px">'+esc(l.name)+'</b><div class="shb-mut2">'+inr0(l.principal)+' · '+(+l.rate)+'% · '+l.months+' months · from '+fmtDate((l.start||'')+'-01')+'</div></div>';
       right+='<span class="shb-badge '+(p.done?'ok':'')+'">'+(p.done?'Closed':'EMI '+inr0(p.emi))+'</span></div>';
       right+='<div class="shb-prog" style="margin:12px 0 6px"><i style="width:'+pct+'%"></i></div>';
